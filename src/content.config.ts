@@ -25,6 +25,11 @@ const posts = defineCollection({
     wide: z.boolean().default(false),
     // false = hidden from home and /posts, but the post URL still works
     listed: z.boolean().default(true),
+    // File name in creation-flywheel/内容/Personal Output this post comes from.
+    source: z.string().optional(),
+    // Fingerprint of that note when /publish last wrote this post. No hash = edited
+    // by hand, so /publish never overwrites it. See src/utils/publishScan.ts.
+    sourceHash: z.string().optional(),
   }),
 });
 
