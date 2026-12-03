@@ -26,3 +26,22 @@ export function withPinnedFirst<T extends ListablePost>(posts: T[]): T[] {
 export function selectHomepagePosts<T extends ListablePost>(posts: T[], limit = 9): T[] {
   return withPinnedFirst(selectListedPosts(posts)).slice(0, limit);
 }
+
+export interface RelatablePost extends ListablePost {
+  data: ListablePost['data'] & { slug: string; tags: string[]; series?: string };
+}
+
+/**
+ * "Related posts" under a post: same series first, then any shared tag,
+ * newest first within each group. Only listed, published posts.
+ */
+export function selectRelatedPosts<T extends RelatablePost>(current: T, posts: T[], limit = 3): T[] {
+  const others = selectListedPosts(posts).filter((p) => p.data.slug !== current.data.slug);
+  const sameSeries = current.data.series
+    ? others.filter((p) => p.data.series === current.data.series)
+    : [];
+  const sharesTag = others.filter(
+    (p) => !sameSeries.includes(p) && p.data.tags.some((t) => current.data.tags.includes(t))
+  );
+  return [...sameSeries, ...sharesTag].slice(0, limit);
+}

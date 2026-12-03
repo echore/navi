@@ -2,6 +2,7 @@
 import Layout from './Layout.astro';
 import NavBar from '../components/NavBar.astro';
 import Footer from '../components/Footer.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import { canonicalUrl, PERSON_ID } from '../utils/seo';
 
 interface Props {
@@ -18,9 +19,11 @@ interface Props {
   wide?: boolean;
   /** Short summary for search results; taken from the post's own opening text. */
   description?: string;
+  /** Posts linked under "Related posts" at the end. */
+  related?: { slug: string; title: string; lang: 'en' | 'zh'; tags: string[]; series?: string }[];
 }
 
-const { title, titleEn, titleZh, lang, bilingual = false, tags, date, readTime, series, wide = false, description } = Astro.props;
+const { title, titleEn, titleZh, lang, bilingual = false, tags, date, readTime, series, wide = false, description, related = [] } = Astro.props;
 
 const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const primaryTag = tags[0] ?? 'Notes';
@@ -87,6 +90,8 @@ const blogPosting = {
       <div class={wide ? 'overview-body' : 'prose'}>
         <slot />
       </div>
+
+      <RelatedPosts posts={related} />
 
       <a href="/" class="post-back" id="post-back">← Back</a>
     </article>

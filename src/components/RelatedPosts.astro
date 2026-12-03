@@ -1,0 +1,88 @@
+---
+// "Related posts" at the end of a post: links picked by selectRelatedPosts.
+import { getTagColor } from '../utils/tagColor';
+
+interface Props {
+  posts: { slug: string; title: string; lang: 'en' | 'zh'; tags: string[]; series?: string }[];
+}
+
+const { posts } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <nav class="related" aria-labelledby="related-heading">
+    <h2 class="related-heading" id="related-heading">Related posts</h2>
+    <ul class="related-list">
+      {posts.map((p) => (
+        <li>
+          <a class="related-link" href={`/posts/${p.slug}`}>
+            <span class="related-dot" style={`background: ${getTagColor(p.tags[0] ?? '')}`}></span>
+            <span class="related-title" lang={p.lang}>{p.title}</span>
+            {p.series && <span class="related-series">{p.series}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .related {
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 1px solid var(--sand);
+  }
+
+  .related-heading {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 14px;
+  }
+
+  .related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .related-link {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 10px 0;
+    text-decoration: none;
+    color: var(--deep);
+    border-bottom: 0.5px solid rgba(44, 40, 32, 0.08);
+  }
+
+  .related-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transform: translateY(-1px);
+  }
+
+  .related-title {
+    font-size: 16px;
+    transition: color 150ms;
+  }
+
+  .related-title:lang(zh) {
+    font-family: var(--font-cn-body);
+  }
+
+  .related-link:hover .related-title {
+    color: var(--terra);
+  }
+
+  .related-series {
+    font-size: 12px;
+    color: var(--warm-gray);
+  }
+</style>

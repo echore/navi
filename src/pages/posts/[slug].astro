@@ -4,16 +4,26 @@ import { render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
 import { resolvePostTitles, shouldOfferLangToggle } from '../../utils/postLang';
 import { makeDescription } from '../../utils/seo';
+import { selectRelatedPosts } from '../../utils/selectPosts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: post.data.slug },
-    props: { post },
+    props: {
+      post,
+      related: selectRelatedPosts(post, posts).map((p) => ({
+        slug: p.data.slug,
+        title: p.data.title,
+        lang: p.data.lang,
+        tags: p.data.tags,
+        series: p.data.series,
+      })),
+    },
   }));
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { Content } = await render(post);
 const titles = resolvePostTitles(post.data);
 const bilingual = shouldOfferLangToggle(post.data.slug, post.body ?? '');
@@ -32,6 +42,7 @@ const description = makeDescription(post.body ?? '', titles.titleEn ?? post.data
   series={post.data.series}
   wide={post.data.wide}
   description={description}
+  related={related}
 >
   <Content />
 </PostLayout>
