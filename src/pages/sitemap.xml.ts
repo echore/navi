@@ -6,9 +6,10 @@ export async function GET() {
   const posts = await getCollection('posts', ({ data }) => !data.draft && data.listed);
   posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
-  const entries = [
+  const entries: { loc: string; lastmod?: Date }[] = [
     { loc: canonicalUrl('/'), lastmod: posts[0]?.data.date },
     { loc: canonicalUrl('/posts'), lastmod: posts[0]?.data.date },
+    { loc: canonicalUrl('/about') },
     ...posts.map((p) => ({ loc: canonicalUrl(`/posts/${p.data.slug}`), lastmod: p.data.date })),
   ];
 

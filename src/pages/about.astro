@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavBar from '../components/NavBar.astro';
+import Footer from '../components/Footer.astro';
+import { canonicalUrl, PERSON_ID } from '../utils/seo';
+
+// Wording comes from Yachen's own description; the English follows it closely.
+const aboutPage = {
+  '@type': 'AboutPage',
+  url: canonicalUrl('/about'),
+  name: 'About Yachen Li',
+  mainEntity: { '@id': PERSON_ID },
+  inLanguage: ['en', 'zh'],
+};
+---
+
+<Layout
+  title="About — Yachen Li"
+  description="Yachen Li writes about learning AI and building from 0 to 1: how to find users, grow, market, and sell. There is no universal right answer, so I explore."
+  jsonLd={[aboutPage]}
+>
+  <NavBar />
+
+  <main class="about-main">
+    <section class="about-block" lang="en">
+      <div class="about-bar"></div>
+      <h1 class="about-title">About</h1>
+      <div class="prose">
+        <p>I'm Yachen Li.</p>
+        <p>
+          What I care about and find most interesting is learning AI, and entrepreneurship: the
+          process of going from 0 to 1. How to find customers, how to grow, how to do marketing,
+          how to sell. I find it fascinating because there is no universal right answer. You can
+          only explore.
+        </p>
+        <p>This site is where I keep both:</p>
+        <ul>
+          <li>
+            <strong>Learning AI</strong>: my notes from teaching myself AI, from
+            <a href="/posts/mit-ai-courses-review">MIT courses</a> to
+            <a href="/posts/ai-infra-overview">AI infrastructure</a>.
+          </li>
+          <li>
+            <strong>Building 0→1</strong>: looking back on
+            <a href="/posts/reflections-on-my-entrepreneurial-journey-or-side-hustle">my own side business</a>,
+            and thinking about <a href="/posts/what-we-mean-by-ab-testing">growth and experiments</a>.
+          </li>
+        </ul>
+        <p>
+          My curiosity is not limited to these two. I'm also running the
+          <a href="/posts/curiosity-project">Curiosity Project</a>, coffee chats with people whose
+          lives and work are different from mine, and an experiment I call
+          <a href="/posts/opportunity-infrastructure">Opportunity Infrastructure</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="about-block about-zh" lang="zh">
+      <h2 class="about-title">关于我</h2>
+      <div class="prose" lang="zh">
+        <p>我是 Yachen Li。</p>
+        <p>
+          我在乎、很感兴趣的是 AI 学习，还有 entrepreneurship，从 0 到 1
+          的过程：怎么获客、怎么做增长、怎么做 marketing、怎么做销售。我觉得太有意思了，因为它没有一个
+          universal right answer，你只能去 explore。
+        </p>
+        <p>这个网站记录的就是这两件事：</p>
+        <ul>
+          <li>
+            <strong>Learning AI</strong>：我自学 AI 的笔记，从
+            <a href="/posts/mit-ai-courses-review">MIT 课程</a>到
+            <a href="/posts/ai-infra-overview">AI Infrastructure</a>。
+          </li>
+          <li>
+            <strong>Building 0→1</strong>：
+            <a href="/posts/reflections-on-my-entrepreneurial-journey-or-side-hustle">自己做副业的复盘</a>，以及关于<a href="/posts/what-we-mean-by-ab-testing">增长和实验</a>的思考。
+          </li>
+        </ul>
+        <p>
+          我的好奇心也不局限于这两件事。我正在做<a href="/posts/curiosity-project">好奇心计划</a>，和不同人生经历的人
+          coffee chat；还有一个叫 <a href="/posts/opportunity-infrastructure">Opportunity Infrastructure</a> 的实验。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .about-main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  .about-bar {
+    width: 28px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--terra);
+    margin-bottom: 20px;
+  }
+
+  .about-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--deep);
+    margin-bottom: 28px;
+  }
+
+  .about-zh {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--sand);
+  }
+
+  .about-zh .about-title {
+    font-family: var(--font-cn-display);
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+
+  .prose a {
+    color: var(--terra);
+  }
+</style>
