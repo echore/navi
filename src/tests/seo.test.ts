@@ -139,3 +139,11 @@ describe('IndexNow key (needs a build first)', () => {
     expect(read(`${key}.txt`).trim()).toBe(key);
   });
 });
+
+describe('Google Search Console (needs a build first)', () => {
+  it('home page keeps the ownership tag', () => {
+    expect(read('index.html')).toContain(
+      '<meta name="google-site-verification" content="3t4mO4m9HEM-8mFGcU1LSY-0dArbBaugNFWDAmOuZEE">'
+    );
+  });
+});
