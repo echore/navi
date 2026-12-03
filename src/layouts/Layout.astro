@@ -1,5 +1,5 @@
 ---
-import { AUTHOR, canonicalUrl, personNode } from '../utils/seo';
+import { AUTHOR, SITE_DESCRIPTION, canonicalUrl, personNode } from '../utils/seo';
 
 interface Props {
   title?: string;
@@ -9,15 +9,18 @@ interface Props {
   publishedTime?: Date;
   /** Extra JSON-LD nodes for this page; the author's Person node is always included. */
   jsonLd?: Record<string, unknown>[];
+  /** Keep the page reachable by link but out of search results. */
+  noindex?: boolean;
 }
 
 const {
   title = 'Stay Curious — Yachen Li',
-  description = 'Be curious and keep exploring. Writing by Yachen Li on AI tools, business, and how I make decisions.',
+  description = SITE_DESCRIPTION,
   lang = 'en',
   ogType = 'website',
   publishedTime,
   jsonLd = [],
+  noindex = false,
 } = Astro.props;
 
 const canonical = canonicalUrl(Astro.url.pathname);
@@ -38,6 +41,8 @@ const structuredData = JSON.stringify({
     <!-- Google Search Console ownership; keep it, or Google stops trusting the site -->
     <meta name="google-site-verification" content="3t4mO4m9HEM-8mFGcU1LSY-0dArbBaugNFWDAmOuZEE" />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="alternate" type="application/rss+xml" title="Stay Curious — Yachen Li" href="/rss.xml" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />

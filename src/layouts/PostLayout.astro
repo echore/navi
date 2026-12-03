@@ -21,9 +21,11 @@ interface Props {
   description?: string;
   /** Posts linked under "Related posts" at the end. */
   related?: { slug: string; title: string; lang: 'en' | 'zh'; tags: string[]; series?: string }[];
+  /** Unlisted posts: reachable by link, kept out of search. */
+  noindex?: boolean;
 }
 
-const { title, titleEn, titleZh, lang, bilingual = false, tags, date, readTime, series, wide = false, description, related = [] } = Astro.props;
+const { title, titleEn, titleZh, lang, bilingual = false, tags, date, readTime, series, wide = false, description, related = [], noindex = false } = Astro.props;
 
 const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const primaryTag = tags[0] ?? 'Notes';
@@ -55,6 +57,7 @@ const blogPosting = {
   ogType="article"
   publishedTime={date}
   jsonLd={[blogPosting]}
+  noindex={noindex}
 >
   <NavBar />
 

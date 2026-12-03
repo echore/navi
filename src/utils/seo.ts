@@ -4,8 +4,13 @@
 export const SITE_URL = 'https://navi-liart-nine.vercel.app';
 export const PERSON_ID = `${SITE_URL}/#person`;
 
+export const SITE_DESCRIPTION =
+  'Yachen Li writes about learning AI and building from 0 to 1: finding first users, growth, marketing, and sales.';
+
 export const AUTHOR = {
   name: 'Yachen Li',
+  // Interests in Yachen's own terms. No job title or claimed expertise.
+  description: 'Writes about learning AI and building from 0 to 1. Always curious.',
   // Profiles that belong to the same person. Strip share-link tracking params.
   sameAs: [
     'https://github.com/echore',
@@ -18,6 +23,7 @@ export const personNode = {
   '@id': PERSON_ID,
   name: AUTHOR.name,
   url: `${SITE_URL}/`,
+  description: AUTHOR.description,
   sameAs: AUTHOR.sameAs,
 };
 

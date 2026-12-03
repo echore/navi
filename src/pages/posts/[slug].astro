@@ -43,6 +43,7 @@ const description = makeDescription(post.body ?? '', titles.titleEn ?? post.data
   wide={post.data.wide}
   description={description}
   related={related}
+  noindex={!post.data.listed}
 >
   <Content />
 </PostLayout>

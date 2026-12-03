@@ -125,9 +125,10 @@ describe('authorship metadata (needs a build first)', () => {
     }
   });
 
-  it('home page keeps its existing description', () => {
+  it('home page describes the two themes, not the old AI-for-beginners pitch', () => {
     const html = read('index.html');
-    expect(html).toContain('Writing by Yachen Li on AI tools, business');
+    expect(html).toContain('learning AI and building from 0 to 1');
+    expect(html).not.toMatch(/non-tech|no coding needed|技术小白/i);
     expect(existsSync(join(dist, 'index.html'))).toBe(true);
   });
 });
