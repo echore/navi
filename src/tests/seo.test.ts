@@ -131,3 +131,11 @@ describe('authorship metadata (needs a build first)', () => {
     expect(existsSync(join(dist, 'index.html'))).toBe(true);
   });
 });
+
+describe('IndexNow key (needs a build first)', () => {
+  it('the published key file matches the key the submit script sends', () => {
+    const script = readFileSync(join(process.cwd(), 'scripts/indexnow.ts'), 'utf-8');
+    const key = script.match(/INDEXNOW_KEY = '([0-9a-f]{32})'/)![1];
+    expect(read(`${key}.txt`).trim()).toBe(key);
+  });
+});
