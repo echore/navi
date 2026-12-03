@@ -8,6 +8,7 @@ readTime: 5
 slug: mit-ai-courses-review
 draft: false
 featured: true
+source: "推荐课程 MIT 6.S087.md"
 ---
 
 <div class="lang-en">

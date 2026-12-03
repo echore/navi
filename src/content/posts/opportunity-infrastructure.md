@@ -8,6 +8,7 @@ readTime: 4
 slug: opportunity-infrastructure
 draft: false
 featured: true
+source: "在 AI 时代，一个人如何主动创造更多偶然性发生的条件？.md"
 ---
 
 <div class="lang-en">

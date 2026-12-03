@@ -10,6 +10,7 @@ series: "AI Infra Track Technology"
 draft: false
 featured: true
 listed: true
+source: "AI Infra 学习笔记 01 一个 Prompt 进入大模型之后.md"
 ---
 
 <link rel="stylesheet" href="/styles/infra-notes.css">

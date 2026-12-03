@@ -9,6 +9,7 @@ slug: curiosity-project
 series: "Curiosity Project"
 draft: false
 featured: true
+source: "好奇心项目.md"
 ---
 
 <div class="lang-en">

@@ -80,3 +80,17 @@ describe('classifyNotes', () => {
     expect(r.slug).toBe('managed');
   });
 });
+
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
+
+describe('post sources', () => {
+  it('no two posts come from the same note', () => {
+    const dir = join(process.cwd(), 'src/content/posts');
+    const sources = readdirSync(dir)
+      .map((f) => readFileSync(join(dir, f), 'utf-8').match(/^source: "(.*)"$/m)?.[1])
+      .filter(Boolean);
+    expect(sources.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(sources).size).toBe(sources.length);
+  });
+});

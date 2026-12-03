@@ -10,6 +10,7 @@ series: "AI Infra Track Technology"
 draft: false
 featured: true
 listed: true
+source: "为什么 GPU 还是 LLM 推理的瓶颈？AI Infra 学习笔记 02.md"
 ---
 
 <link rel="stylesheet" href="/styles/infra-notes.css">
