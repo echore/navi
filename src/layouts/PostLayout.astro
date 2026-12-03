@@ -2,6 +2,7 @@
 import Layout from './Layout.astro';
 import NavBar from '../components/NavBar.astro';
 import Footer from '../components/Footer.astro';
+import { canonicalUrl, PERSON_ID } from '../utils/seo';
 
 interface Props {
   title: string;
@@ -15,9 +16,11 @@ interface Props {
   readTime: number;
   series?: string;
   wide?: boolean;
+  /** Short summary for search results; taken from the post's own opening text. */
+  description?: string;
 }
 
-const { title, titleEn, titleZh, lang, bilingual = false, tags, date, readTime, series, wide = false } = Astro.props;
+const { title, titleEn, titleZh, lang, bilingual = false, tags, date, readTime, series, wide = false, description } = Astro.props;
 
 const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const primaryTag = tags[0] ?? 'Notes';
@@ -25,9 +28,31 @@ const tagColor = primaryTag === 'AI' ? 'var(--terra)' : 'var(--sage)';
 const showToggle = Boolean(bilingual && titleEn && titleZh);
 const pageLang = showToggle ? 'en' : lang;
 const pageTitle = showToggle ? titleEn! : title;
+const pageDescription = description ?? pageTitle;
+const postUrl = canonicalUrl(Astro.url.pathname);
+const blogPosting = {
+  '@type': 'BlogPosting',
+  headline: pageTitle,
+  ...(showToggle && titleZh ? { alternativeHeadline: titleZh } : {}),
+  description: pageDescription,
+  url: postUrl,
+  mainEntityOfPage: postUrl,
+  datePublished: date.toISOString(),
+  inLanguage: pageLang,
+  keywords: tags.join(', '),
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
+};
 ---
 
-<Layout title={`${pageTitle} — Stay Curious`} description={pageTitle} lang={pageLang}>
+<Layout
+  title={`${pageTitle} — Stay Curious`}
+  description={pageDescription}
+  lang={pageLang}
+  ogType="article"
+  publishedTime={date}
+  jsonLd={[blogPosting]}
+>
   <NavBar />
 
   <main class:list={['post-main', { wide }]}>

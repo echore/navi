@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
 import { resolvePostTitles, shouldOfferLangToggle } from '../../utils/postLang';
+import { makeDescription } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -16,6 +17,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const titles = resolvePostTitles(post.data);
 const bilingual = shouldOfferLangToggle(post.data.slug, post.body ?? '');
+const description = makeDescription(post.body ?? '', titles.titleEn ?? post.data.title);
 ---
 
 <PostLayout
@@ -29,6 +31,7 @@ const bilingual = shouldOfferLangToggle(post.data.slug, post.body ?? '');
   readTime={post.data.readTime}
   series={post.data.series}
   wide={post.data.wide}
+  description={description}
 >
   <Content />
 </PostLayout>
