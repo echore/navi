@@ -137,6 +137,8 @@ describe('build smoke test', () => {
       'mit-6s191-deep-learning',
       'mit-ai-courses-review',
       'mit-6s087-foundation-models',
+      'opportunity-infrastructure',
+      'curiosity-project',
     ];
     const postsPage = readFileSync(join(dist, 'posts/index.html'), 'utf-8');
     const listed = [...postsPage.matchAll(/href="\/posts\/([^"]+)"/g)].map(m => m[1]);
@@ -147,7 +149,9 @@ describe('build smoke test', () => {
     expect(homeLinks).toHaveLength(9);
     expect(homeLinks[0]).toBe('ai-infra-overview');
     expect(home).toContain('AI Infra Track Technology');
-    expect(home).toContain('AI Infra Track Product');
+    // The two newest posts push the product-track note off the home page.
+    expect(homeLinks).toContain('curiosity-project');
+    expect(homeLinks).toContain('opportunity-infrastructure');
     expect(home).toContain('AI Infra · Overview');
     // The pinned overview takes the first slot, so the two oldest posts stay on /posts only.
     expect(homeLinks).toContain('ai-infra-from-zero-04');
