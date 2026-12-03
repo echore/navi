@@ -1,7 +1,7 @@
 ---
 title: "一句话让 Claude 把对话整理成双语 Notion 笔记"
 lang: zh
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-04-28
 readTime: 5
 slug: conversation-to-note-skill

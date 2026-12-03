@@ -24,7 +24,7 @@ const { title, titleEn, titleZh, lang, bilingual = false, tags, date, readTime, 
 
 const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 const primaryTag = tags[0] ?? 'Notes';
-const tagColor = primaryTag === 'AI' ? 'var(--terra)' : 'var(--sage)';
+const tagColor = primaryTag === 'Learning AI' ? 'var(--terra)' : 'var(--sage)';
 const showToggle = Boolean(bilingual && titleEn && titleZh);
 const pageLang = showToggle ? 'en' : lang;
 const pageTitle = showToggle ? titleEn! : title;

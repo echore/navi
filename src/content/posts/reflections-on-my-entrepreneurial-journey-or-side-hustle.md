@@ -1,7 +1,7 @@
 ---
 title: "Reflections on My Entrepreneurial Journey or Side Hustle"
 lang: en
-tags: ["Business"]
+tags: ["Building 0→1"]
 date: 2026-01-12
 readTime: 6
 slug: reflections-on-my-entrepreneurial-journey-or-side-hustle

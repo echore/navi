@@ -2,7 +2,7 @@
 title: "MIT 6.S191 Notes"
 titleZh: "MIT 6.S191 Notes"
 lang: en
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-11-23
 readTime: 14
 slug: mit-6s191-deep-learning

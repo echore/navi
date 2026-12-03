@@ -2,7 +2,7 @@
 title: "What Happens After a Prompt Enters an LLM?"
 titleZh: "提示词进了 LLM 之后，发生了什么？"
 lang: en
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-11-13
 readTime: 12
 slug: ai-infra-from-zero-01

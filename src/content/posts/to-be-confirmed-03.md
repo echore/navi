@@ -1,7 +1,7 @@
 ---
 title: "通用 内容创作自动化系统"
 lang: zh
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-05-13
 readTime: 1
 slug: to-be-confirmed-03

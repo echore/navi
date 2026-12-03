@@ -2,7 +2,7 @@
 title: "因为名字里有“Code”，我差点错过全网最强的AI神器"
 titleEn: "I Avoided Claude Code for Months Because of One Word"
 lang: zh
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-05-02
 readTime: 3
 slug: i-avoided-claude-code-for-months-because-of-one-word

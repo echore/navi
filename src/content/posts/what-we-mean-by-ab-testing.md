@@ -2,7 +2,7 @@
 title: "当我们在说 A/B 测试的时候，我们到底在说什么"
 titleEn: "What Are We Actually Talking About When We Say A/B Testing?"
 lang: zh
-tags: ["Thinking"]
+tags: ["Building 0→1"]
 date: 2026-08-11
 readTime: 7
 slug: what-we-mean-by-ab-testing

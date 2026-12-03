@@ -2,7 +2,7 @@
 title: "How Does an LLM Serve Thousands of Requests?"
 titleZh: "LLM 怎么同时服务几千个请求？"
 lang: en
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-11-14
 readTime: 12
 slug: ai-infra-from-zero-03

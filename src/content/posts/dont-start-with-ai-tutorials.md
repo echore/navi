@@ -2,7 +2,7 @@
 title: "不建议去看任何 AI 教程"
 titleEn: "Don’t start with AI tutorials."
 lang: zh
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-05-02
 readTime: 2
 slug: dont-start-with-ai-tutorials

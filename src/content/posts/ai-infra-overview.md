@@ -2,7 +2,7 @@
 title: "Learning AI Infrastructure Through Two Lenses"
 titleZh: "AI Infrastructure 学习总览"
 lang: en
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-11-15
 readTime: 8
 slug: ai-infra-overview

@@ -1,7 +1,7 @@
 ---
 title: "Why Study-Abroad Agencies Are not Good Business"
 lang: en
-tags: ["Business"]
+tags: ["Building 0→1"]
 date: 2026-01-11
 readTime: 3
 slug: study-abroad-agencies-are-not-good-business

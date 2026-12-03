@@ -2,7 +2,7 @@
 title: "What Makes AI Infrastructure Worth Using?"
 titleZh: "AI 基础设施，什么时候值得用？"
 lang: en
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-11-14
 readTime: 11
 slug: ai-infra-product-lens

@@ -2,7 +2,7 @@
 title: "What Makes an Inference Engine Actually Useful?"
 titleZh: "推理引擎怎样才算真正有用？"
 lang: en
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-11-16
 readTime: 15
 slug: ai-infra-from-zero-04

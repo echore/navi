@@ -1,7 +1,7 @@
 ---
 title: "AI 学习工作流"
 lang: zh
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-05-13
 readTime: 1
 slug: to-be-confirmed-05

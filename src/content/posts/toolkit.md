@@ -1,7 +1,7 @@
 ---
 title: "AI工具资源库"
 lang: zh
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-05-17
 readTime: 1
 slug: toolkit

@@ -2,7 +2,7 @@
 title: "长文干货｜关于Claude Code Codex等Agent工具的一切"
 titleEn: "Real Lessons from Claude Code, Codex, and AI Agent Tools"
 lang: zh
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-05-21
 readTime: 10
 slug: real-lessons-from-claude-code-codex-and-ai-agent-tools

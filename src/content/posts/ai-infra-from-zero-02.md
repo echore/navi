@@ -2,7 +2,7 @@
 title: "Why Is the GPU Still a Bottleneck?"
 titleZh: "为什么 GPU 还是瓶颈？"
 lang: en
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-11-14
 readTime: 12
 slug: ai-infra-from-zero-02

@@ -46,7 +46,7 @@ describe('content schema', () => {
     const result = postSchema.safeParse(fm);
     expect(result.success, JSON.stringify(result)).toBe(true);
     if (result.success) {
-      expect(result.data.tags).toContain('AI');
+      expect(result.data.tags).toContain('Learning AI');
       expect(result.data.draft).toBe(false);
       expect(result.data.readTime).toBe(2);
     }
@@ -58,7 +58,7 @@ describe('content schema', () => {
     const result = postSchema.safeParse(fm);
     expect(result.success, JSON.stringify(result)).toBe(true);
     if (result.success) {
-      expect(result.data.tags).toContain('AI');
+      expect(result.data.tags).toContain('Learning AI');
       expect(result.data.draft).toBe(false);
       expect(result.data.readTime).toBe(5);
     }

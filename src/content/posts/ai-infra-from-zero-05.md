@@ -2,7 +2,7 @@
 title: "How Does a Model Learn from Its Own Attempts?"
 titleZh: "让模型从自己的尝试中学习：RL Infrastructure 真正在解决什么？"
 lang: en
-tags: ["AI"]
+tags: ["Learning AI"]
 date: 2026-11-16
 readTime: 18
 slug: ai-infra-from-zero-05
