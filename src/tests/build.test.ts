@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync } from 'fs';
+import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 
 const dist = join(process.cwd(), 'dist');
@@ -120,45 +120,37 @@ describe('build smoke test', () => {
   });
 
   it('home shows the nine newest posts, and /posts lists every published post', () => {
-    const all = [
-      'ai-infra-overview',
-      'ai-infra-from-zero-01',
-      'ai-infra-product-lens',
-      'ai-infra-from-zero-02',
-      'ai-infra-from-zero-03',
-      'ai-infra-from-zero-04',
-      'ai-infra-from-zero-05',
-      'real-lessons-from-claude-code-codex-and-ai-agent-tools',
-      'toolkit',
-      'what-we-mean-by-ab-testing',
-      'reflections-on-my-entrepreneurial-journey-or-side-hustle',
-      'study-abroad-agencies-are-not-good-business',
-      'inner-scorecard',
-      'mit-6s191-deep-learning',
-      'mit-ai-courses-review',
-      'mit-6s087-foundation-models',
-      'opportunity-infrastructure',
-      'curiosity-project',
-    ];
+    // Read the posts themselves, so publishing a post never needs a test edit.
+    const postsDir = join(process.cwd(), 'src/content/posts');
+    const posts = readdirSync(postsDir).map((f) => {
+      const fm = readFileSync(join(postsDir, f), 'utf-8').match(/^---\n([\s\S]*?)\n---/)![1];
+      const get = (k: string) => fm.match(new RegExp(`^${k}:\\s*"?([^"\\n]*)"?`, 'm'))?.[1];
+      return {
+        slug: get('slug')!,
+        date: new Date(get('date')!).getTime(),
+        listed: get('draft') !== 'true' && get('listed') !== 'false',
+        pinned: get('pinned') === 'true',
+      };
+    });
+    const all = posts.filter((p) => p.listed);
+
     const postsPage = readFileSync(join(dist, 'posts/index.html'), 'utf-8');
     const listed = [...postsPage.matchAll(/href="\/posts\/([^"]+)"/g)].map(m => m[1]);
-    expect(new Set(listed)).toEqual(new Set(all));
+    expect(new Set(listed)).toEqual(new Set(all.map((p) => p.slug)));
 
     const home = readFileSync(join(dist, 'index.html'), 'utf-8');
     const homeLinks = [...home.matchAll(/href="\/posts\/([^"]+)"/g)].map(m => m[1]);
     expect(homeLinks).toHaveLength(9);
-    expect(homeLinks[0]).toBe('ai-infra-overview');
-    expect(home).toContain('AI Infra Track Technology');
-    // The two newest posts push the product-track note off the home page.
-    expect(homeLinks).toContain('curiosity-project');
-    expect(homeLinks).toContain('opportunity-infrastructure');
+    // Pinned posts first, then the newest. Posts sharing the cut-off date may go either way.
+    const pinned = all.filter((p) => p.pinned).map((p) => p.slug);
+    expect(homeLinks.slice(0, pinned.length)).toEqual(pinned);
+    const rest = all.filter((p) => !p.pinned).sort((a, b) => b.date - a.date);
+    const cutoff = rest[9 - pinned.length - 1].date;
+    for (const p of rest) {
+      if (p.date > cutoff) expect(homeLinks, p.slug).toContain(p.slug);
+      if (p.date < cutoff) expect(homeLinks, p.slug).not.toContain(p.slug);
+    }
     expect(home).toContain('AI Infra · Overview');
-    // The pinned overview takes the first slot, so the two oldest posts stay on /posts only.
-    expect(homeLinks).toContain('ai-infra-from-zero-04');
-    expect(homeLinks).toContain('ai-infra-from-zero-05');
-    expect(homeLinks).not.toContain('study-abroad-agencies-are-not-good-business');
-    expect(homeLinks).not.toContain('inner-scorecard');
-    expect(homeLinks).not.toContain('reflections-on-my-entrepreneurial-journey-or-side-hustle');
   });
 
   it('AI infra note 04 is bilingual and defaults to English', () => {
