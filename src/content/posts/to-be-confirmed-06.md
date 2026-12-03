@@ -7,7 +7,6 @@ readTime: 1
 slug: to-be-confirmed-06
 draft: true
 featured: false
-notionId: "35f942e6-a592-814f-869f-cb25e66462c7"
 ---
 
 <div class="lang-en">

@@ -12,7 +12,6 @@ const postSchema = z.object({
   slug: z.string(),
   draft: z.boolean().default(false),
   listed: z.boolean().default(true),
-  notionId: z.string().optional(),
 });
 
 function parseFrontmatter(content: string): Record<string, unknown> {

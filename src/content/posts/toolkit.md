@@ -7,7 +7,6 @@ readTime: 1
 slug: toolkit
 draft: false
 featured: true
-notionId: "363942e6-a592-80c5-9f61-f81c66b4d353"
 ---
 
 <div class="lang-en">

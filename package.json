@@ -9,14 +9,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "sync": "tsx scripts/sync-notion.ts"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
-    "@notionhq/client": "^5.20.0",
     "astro": "^6.2.1",
-    "dotenv": "^17.4.2",
     "typescript": "^5.9.3"
   },
   "devDependencies": {

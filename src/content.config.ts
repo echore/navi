@@ -25,7 +25,6 @@ const posts = defineCollection({
     wide: z.boolean().default(false),
     // false = hidden from home and /posts, but the post URL still works
     listed: z.boolean().default(true),
-    notionId: z.string().optional(),
   }),
 });
 
