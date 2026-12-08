@@ -3,7 +3,7 @@ title: "如果你喜欢画画，可以如何商业化？"
 titleEn: "If You Love Drawing, How Can You Make Money From It?"
 lang: zh
 tags: ["Building 0→1"]
-date: 2026-12-08
+date: 2026-12-08T15:33
 readTime: 3
 slug: love-drawing-make-money
 series: "Curiosity Project"

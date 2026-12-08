@@ -3,7 +3,7 @@ title: "Lets 耍起"
 titleEn: "Let's Play"
 lang: zh
 tags: ["Thinking"]
-date: 2026-12-08
+date: 2026-12-08T15:45
 readTime: 3
 slug: lets-play
 series: "Curiosity Project"

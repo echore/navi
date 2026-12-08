@@ -3,7 +3,7 @@ title: "分享美好时刻"
 titleEn: "Sharing a Beautiful Moment"
 lang: zh
 tags: ["Thinking"]
-date: 2026-12-08
+date: 2026-12-08T15:31
 readTime: 2
 slug: sharing-a-beautiful-moment
 series: "Curiosity Project"

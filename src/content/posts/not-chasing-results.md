@@ -3,7 +3,7 @@ title: "为什么有时候无心插柳，却柳成荫？"
 titleEn: "Why Good Things Sometimes Come When You Aren't Chasing Them"
 lang: zh
 tags: ["Thinking"]
-date: 2026-12-08
+date: 2026-12-08T15:34
 readTime: 3
 slug: not-chasing-results
 series: "Curiosity Project"
