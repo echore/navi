@@ -4,7 +4,8 @@ import { render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
 import { listTitles, resolvePostTitles, shouldOfferLangToggle } from '../../utils/postLang';
 import { makeDescription } from '../../utils/seo';
-import { selectRelatedPosts } from '../../utils/selectPosts';
+import { selectRelatedPosts, selectSeriesPosts } from '../../utils/selectPosts';
+import SeriesList from '../../components/SeriesList.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -20,11 +21,18 @@ export async function getStaticPaths() {
         series: p.data.series,
         titles: listTitles(p.data.slug, p.data, p.body ?? ''),
       })),
+      seriesPosts: post.data.seriesIndex
+        ? selectSeriesPosts(post, posts).map((p) => ({
+            slug: p.data.slug,
+            ...resolvePostTitles(p.data),
+            title: p.data.title,
+          }))
+        : [],
     },
   }));
 }
 
-const { post, related } = Astro.props;
+const { post, related, seriesPosts } = Astro.props;
 const { Content } = await render(post);
 const titles = resolvePostTitles(post.data);
 const bilingual = shouldOfferLangToggle(post.data.slug, post.body ?? '');
@@ -47,4 +55,5 @@ const description = makeDescription(post.body ?? '', titles.titleEn ?? post.data
   noindex={!post.data.listed}
 >
   <Content />
+  <SeriesList series={post.data.series} current={post.data.slug} posts={seriesPosts} />
 </PostLayout>

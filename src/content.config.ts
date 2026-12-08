@@ -17,6 +17,8 @@ const posts = defineCollection({
     slug: z.string(),
     // Short series hint shown after the title, e.g. "AI Infra Track Technology"
     series: z.string().optional(),
+    // Series overview: list every post in this series, oldest first, at the end of the post.
+    seriesIndex: z.boolean().default(false),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
     // Always shown first on the homepage and the posts list.

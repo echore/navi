@@ -1,0 +1,30 @@
+---
+// Series overview footer: every post in the series, oldest first, built from each post's `series`.
+// One block per language; the post body's own EN / 中文 switch shows the right one.
+interface Props {
+  series?: string;
+  current: string;
+  posts: { slug: string; title: string; titleEn?: string; titleZh?: string }[];
+}
+
+const { series, current, posts } = Astro.props;
+const blocks = [
+  { lang: 'en', heading: `All ${series} Posts`, self: ' (this post)', pick: (p: Props['posts'][number]) => p.titleEn ?? p.title },
+  { lang: 'zh', heading: series === 'Curiosity Project' ? '好奇心计划全部文章' : `${series} 全部文章`, self: '（本篇）', pick: (p: Props['posts'][number]) => p.titleZh ?? p.title },
+];
+---
+
+{posts.length > 0 && blocks.map((b) => (
+  <nav class={`series-list lang-${b.lang}`} aria-label={b.heading}>
+    <h2>{b.heading}</h2>
+    <ol>
+      {posts.map((p) => (
+        <li data-slug={p.slug}>
+          {p.slug === current
+            ? <span>{b.pick(p)}{b.self}</span>
+            : <a href={`/posts/${p.slug}`}>{b.pick(p)}</a>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+))}

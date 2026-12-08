@@ -45,3 +45,14 @@ export function selectRelatedPosts<T extends RelatablePost>(current: T, posts: T
   );
   return [...sameSeries, ...sharesTag].slice(0, limit);
 }
+
+/**
+ * Every listed, published post in `current`'s series, the current post included,
+ * oldest first. Same-day posts keep publish order through the time in `date`.
+ */
+export function selectSeriesPosts<T extends RelatablePost>(current: T, posts: T[]): T[] {
+  if (!current.data.series) return [];
+  return selectListedPosts(posts)
+    .filter((p) => p.data.series === current.data.series)
+    .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+}
