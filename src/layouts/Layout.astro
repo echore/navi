@@ -1,5 +1,6 @@
 ---
 import { AUTHOR, SITE_DESCRIPTION, canonicalUrl, personNode } from '../utils/seo';
+import { POST_LANG_PICK_SCRIPT } from '../utils/postLang';
 
 interface Props {
   title?: string;
@@ -35,6 +36,8 @@ const structuredData = JSON.stringify({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Reader's language for bilingual posts, picked before anything is drawn -->
+    <script is:inline set:html={POST_LANG_PICK_SCRIPT} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={AUTHOR.name} />

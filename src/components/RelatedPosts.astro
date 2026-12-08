@@ -3,7 +3,7 @@
 import { getTagColor } from '../utils/tagColor';
 
 interface Props {
-  posts: { slug: string; title: string; lang: 'en' | 'zh'; tags: string[]; series?: string }[];
+  posts: { slug: string; title: string; lang: 'en' | 'zh'; tags: string[]; series?: string; titles?: { titleEn: string; titleZh: string } | null }[];
 }
 
 const { posts } = Astro.props;
@@ -17,7 +17,14 @@ const { posts } = Astro.props;
         <li>
           <a class="related-link" href={`/posts/${p.slug}`}>
             <span class="related-dot" style={`background: ${getTagColor(p.tags[0] ?? '')}`}></span>
-            <span class="related-title" lang={p.lang}>{p.title}</span>
+            {p.titles ? (
+              <span class="related-title">
+                <span class="title-en" lang="en">{p.titles.titleEn}</span>
+                <span class="title-zh" lang="zh">{p.titles.titleZh}</span>
+              </span>
+            ) : (
+              <span class="related-title" lang={p.lang}>{p.title}</span>
+            )}
             {p.series && <span class="related-series">{p.series}</span>}
           </a>
         </li>
@@ -73,7 +80,8 @@ const { posts } = Astro.props;
     transition: color 150ms;
   }
 
-  .related-title:lang(zh) {
+  .related-title:lang(zh),
+  .related-title .title-zh {
     font-family: var(--font-cn-body);
   }
 

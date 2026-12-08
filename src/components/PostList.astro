@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { getTagColor, getTagLightColor } from '../utils/tagColor';
 import { selectListedPosts, withPinnedFirst } from '../utils/selectPosts';
+import { listTitles } from '../utils/postLang';
 
 const posts = withPinnedFirst(selectListedPosts(await getCollection('posts')));
 const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
@@ -32,14 +33,20 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
   <div class="post-list" id="post-list">
     {posts.map((post) => {
       const dateStr = post.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+      const titles = listTitles(post.data.slug, post.data, post.body ?? '');
       return (
         <a
           class="list-row"
           href={`/posts/${post.data.slug}`}
           data-tags={post.data.tags.join(',')}
         >
-          <span class="list-title" lang={post.data.lang}>
-            {post.data.title}
+          <span class="list-title" lang={titles ? undefined : post.data.lang}>
+            {titles ? (
+              <>
+                <span class="title-en" lang="en">{titles.titleEn}</span>
+                <span class="title-zh" lang="zh">{titles.titleZh}</span>
+              </>
+            ) : post.data.title}
             {post.data.series && <span class="list-series">{post.data.series}</span>}
           </span>
           <span class="list-meta">{post.data.readTime} min · {dateStr}</span>

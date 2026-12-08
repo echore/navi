@@ -24,13 +24,12 @@ export function resolvePostTitles(data: PostTitleFields): { titleEn?: string; ti
 export const POST_LANG_STORAGE_KEY = 'post-lang';
 
 /**
- * Runs inside the post <article> before its text, so the right language shows from
- * the first paint. Order: the visitor's saved choice, then the first English or
+ * Runs in the <head> of every page, before anything is drawn, and puts the reader's
+ * language on <html data-post-lang>. Bilingual post titles in lists and the post
+ * article follow it. Order: the visitor's saved choice, then the first English or
  * Chinese entry in the browser's language list, then English.
  */
 export const POST_LANG_PICK_SCRIPT = `(function () {
-  var article = document.currentScript && document.currentScript.parentElement;
-  if (!article) return;
   var lang = null;
   try {
     var saved = localStorage.getItem('${POST_LANG_STORAGE_KEY}');
@@ -44,7 +43,25 @@ export const POST_LANG_PICK_SCRIPT = `(function () {
       else if (code.indexOf('en') === 0) lang = 'en';
     }
   }
-  lang = lang || 'en';
+  document.documentElement.setAttribute('data-post-lang', lang || 'en');
+})();`;
+
+/** Runs inside a bilingual post's <article>, before its text: shows the picked language. */
+export const POST_LANG_ARTICLE_SCRIPT = `(function () {
+  var article = document.currentScript && document.currentScript.parentElement;
+  if (!article) return;
+  var lang = document.documentElement.getAttribute('data-post-lang') === 'zh' ? 'zh' : 'en';
   article.setAttribute('lang', lang);
   document.documentElement.lang = lang;
 })();`;
+
+/** Both titles when a post can be read in either language; null when it has only one. */
+export function listTitles(
+  slug: string,
+  data: PostTitleFields,
+  markdown: string
+): { titleEn: string; titleZh: string } | null {
+  if (!shouldOfferLangToggle(slug, markdown)) return null;
+  const { titleEn, titleZh } = resolvePostTitles(data);
+  return titleEn && titleZh ? { titleEn, titleZh } : null;
+}

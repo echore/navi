@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
-import { POST_LANG_PICK_SCRIPT, POST_LANG_STORAGE_KEY } from '../utils/postLang';
+import {
+  POST_LANG_ARTICLE_SCRIPT,
+  POST_LANG_PICK_SCRIPT,
+  POST_LANG_STORAGE_KEY,
+  listTitles,
+} from '../utils/postLang';
 
 interface Visitor {
   /** What an earlier visit saved, if anything. */
@@ -13,10 +18,18 @@ interface Visitor {
   storageThrows?: boolean;
 }
 
-/** Run the exact script the post page ships, against a fake browser. */
+function fakeRoot(attrs: Record<string, string> = {}) {
+  return {
+    lang: 'en',
+    attrs,
+    getAttribute(k: string) { return this.attrs[k] ?? null; },
+    setAttribute(k: string, v: string) { this.attrs[k] = v; },
+  };
+}
+
+/** Run the exact head script every page ships, against a fake browser. */
 function pickFor(visitor: Visitor) {
-  const article = { lang: undefined as string | undefined, setAttribute(_: string, v: string) { this.lang = v; } };
-  const fakeDocument = { currentScript: { parentElement: article }, documentElement: { lang: 'en' } };
+  const root = fakeRoot();
   const fakeStorage = {
     getItem(key: string) {
       if (visitor.storageThrows) throw new Error('blocked');
@@ -25,70 +38,145 @@ function pickFor(visitor: Visitor) {
   };
   const fakeNavigator = { languages: visitor.languages ?? [], language: visitor.language ?? '' };
   new Function('document', 'localStorage', 'navigator', POST_LANG_PICK_SCRIPT)(
-    fakeDocument,
+    { documentElement: root },
     fakeStorage,
     fakeNavigator
   );
-  return { article: article.lang, page: fakeDocument.documentElement.lang };
+  return root.attrs['data-post-lang'];
 }
 
 describe('post language on first visit', () => {
-  it('shows Chinese to a Chinese browser', () => {
-    expect(pickFor({ languages: ['zh-CN', 'en'] })).toEqual({ article: 'zh', page: 'zh' });
-    expect(pickFor({ languages: ['zh-TW'] }).article).toBe('zh');
-    expect(pickFor({ language: 'zh' }).article).toBe('zh');
+  it('picks Chinese for a Chinese browser', () => {
+    expect(pickFor({ languages: ['zh-CN', 'en'] })).toBe('zh');
+    expect(pickFor({ languages: ['zh-TW'] })).toBe('zh');
+    expect(pickFor({ language: 'zh' })).toBe('zh');
   });
 
-  it('shows English to an English browser', () => {
-    expect(pickFor({ languages: ['en-US', 'zh-CN'] })).toEqual({ article: 'en', page: 'en' });
+  it('picks English for an English browser', () => {
+    expect(pickFor({ languages: ['en-US', 'zh-CN'] })).toBe('en');
   });
 
   it('uses the first of English or Chinese in the browser list', () => {
-    expect(pickFor({ languages: ['ja-JP', 'zh-CN', 'en'] }).article).toBe('zh');
-    expect(pickFor({ languages: ['de-DE', 'en-GB'] }).article).toBe('en');
+    expect(pickFor({ languages: ['ja-JP', 'zh-CN', 'en'] })).toBe('zh');
+    expect(pickFor({ languages: ['de-DE', 'en-GB'] })).toBe('en');
   });
 
   it('falls back to English for any other language', () => {
-    expect(pickFor({ languages: ['fr-FR'] }).article).toBe('en');
-    expect(pickFor({}).article).toBe('en');
+    expect(pickFor({ languages: ['fr-FR'] })).toBe('en');
+    expect(pickFor({})).toBe('en');
   });
 });
 
 describe('post language after the visitor chose one', () => {
   it('keeps the saved choice over the browser language', () => {
-    expect(pickFor({ stored: 'en', languages: ['zh-CN'] }).article).toBe('en');
-    expect(pickFor({ stored: 'zh', languages: ['en-US'] }).article).toBe('zh');
+    expect(pickFor({ stored: 'en', languages: ['zh-CN'] })).toBe('en');
+    expect(pickFor({ stored: 'zh', languages: ['en-US'] })).toBe('zh');
   });
 
   it('ignores a saved value that is not a language', () => {
-    expect(pickFor({ stored: 'xx', languages: ['zh-CN'] }).article).toBe('zh');
+    expect(pickFor({ stored: 'xx', languages: ['zh-CN'] })).toBe('zh');
   });
 
   it('still works when storage is blocked', () => {
-    expect(pickFor({ storageThrows: true, languages: ['zh-CN'] }).article).toBe('zh');
+    expect(pickFor({ storageThrows: true, languages: ['zh-CN'] })).toBe('zh');
   });
 });
 
-describe('built post pages', () => {
-  const dist = join(process.cwd(), 'dist');
-  const page = (slug: string) => readFileSync(join(dist, `posts/${slug}/index.html`), 'utf-8');
+describe('post article language', () => {
+  function articleFor(picked?: string) {
+    const root = fakeRoot(picked ? { 'data-post-lang': picked } : {});
+    const article = fakeRoot();
+    new Function('document', POST_LANG_ARTICLE_SCRIPT)({
+      documentElement: root,
+      currentScript: { parentElement: article },
+    });
+    return { article: article.attrs.lang, page: root.lang };
+  }
 
-  it('picks the language before the post text is drawn', () => {
-    expect(existsSync(join(dist, 'posts/opportunity-infrastructure/index.html'))).toBe(true);
-    const html = page('opportunity-infrastructure');
+  it('shows the article in the picked language', () => {
+    expect(articleFor('zh')).toEqual({ article: 'zh', page: 'zh' });
+    expect(articleFor('en')).toEqual({ article: 'en', page: 'en' });
+  });
+
+  it('defaults to English if nothing was picked', () => {
+    expect(articleFor()).toEqual({ article: 'en', page: 'en' });
+  });
+});
+
+describe('listTitles', () => {
+  const both = '<div class="lang-en"><p>Hi</p></div><div class="lang-zh"><p>你好</p></div>';
+
+  it('gives both titles for a bilingual post', () => {
+    expect(listTitles('a', { title: 'Hello', lang: 'en', titleZh: '你好' }, both)).toEqual({
+      titleEn: 'Hello',
+      titleZh: '你好',
+    });
+    expect(listTitles('b', { title: '你好', lang: 'zh', titleEn: 'Hello' }, both)).toEqual({
+      titleEn: 'Hello',
+      titleZh: '你好',
+    });
+  });
+
+  it('gives nothing for a single-language post or a missing translation', () => {
+    expect(listTitles('a', { title: 'Hello', lang: 'en' }, '<p>Hi</p>')).toBeNull();
+    expect(listTitles('a', { title: 'Hello', lang: 'en' }, both)).toBeNull();
+    expect(listTitles('toolkit', { title: '工具', lang: 'zh', titleEn: 'Tools' }, both)).toBeNull();
+  });
+});
+
+describe('built pages', () => {
+  const dist = join(process.cwd(), 'dist');
+  const read = (path: string) => readFileSync(join(dist, path), 'utf-8');
+
+  it('picks the language in the head of every page', () => {
+    for (const path of ['index.html', 'posts/index.html', 'posts/opportunity-infrastructure/index.html']) {
+      expect(existsSync(join(dist, path))).toBe(true);
+      const html = read(path);
+      const pick = html.indexOf(POST_LANG_PICK_SCRIPT);
+      expect(pick).toBeGreaterThan(-1);
+      expect(pick).toBeLessThan(html.indexOf('</head>'));
+    }
+  });
+
+  it('sets the article language before the post text is drawn', () => {
+    const html = read('posts/opportunity-infrastructure/index.html');
     const articleOpen = html.search(/<article[^>]*id="post-article"/);
-    const pick = html.indexOf(POST_LANG_PICK_SCRIPT);
-    const title = html.indexOf('id="post-title"');
-    expect(pick).toBeGreaterThan(articleOpen);
-    expect(pick).toBeLessThan(title);
+    const script = html.indexOf(POST_LANG_ARTICLE_SCRIPT);
+    expect(script).toBeGreaterThan(articleOpen);
+    expect(script).toBeLessThan(html.indexOf('id="post-title"'));
   });
 
   it('saves the choice when the visitor switches', () => {
-    const html = page('opportunity-infrastructure');
+    const html = read('posts/opportunity-infrastructure/index.html');
     expect(html).toContain(`localStorage.setItem('${POST_LANG_STORAGE_KEY}'`);
+    expect(html).toContain("setAttribute('data-post-lang'");
   });
 
   it('leaves single-language posts alone', () => {
-    expect(page('inner-scorecard')).not.toContain(POST_LANG_PICK_SCRIPT);
+    expect(read('posts/inner-scorecard/index.html')).not.toContain(POST_LANG_ARTICLE_SCRIPT);
+  });
+
+  /** The markup of one post's entry in a list page. */
+  function entry(html: string, slug: string) {
+    const start = html.indexOf(`href="/posts/${slug}"`);
+    expect(start).toBeGreaterThan(-1);
+    return html.slice(start, html.indexOf('</a>', start));
+  }
+
+  it('carries both titles for bilingual posts on the home page and post list', () => {
+    for (const path of ['index.html', 'posts/index.html']) {
+      const row = entry(read(path), 'opportunity-infrastructure');
+      expect(row).toMatch(/class="title-en"[^>]*>Opportunity Infrastructure/);
+      expect(row).toMatch(/class="title-zh"[^>]*>机会基础设施/);
+    }
+    const curiosity = entry(read('posts/index.html'), 'curiosity-project');
+    expect(curiosity).toContain('class="title-en"');
+    expect(curiosity).toContain('class="title-zh"');
+  });
+
+  it('keeps one title for single-language posts', () => {
+    const row = entry(read('posts/index.html'), 'inner-scorecard');
+    expect(row).not.toContain('title-zh');
+    expect(row).toContain('Why an Inner Scorecard Matters');
   });
 });

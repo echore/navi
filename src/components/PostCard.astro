@@ -7,11 +7,13 @@ interface Props {
   readTime: number;
   slug: string;
   series?: string;
+  /** Both titles, when the post can be read in either language. */
+  titles?: { titleEn: string; titleZh: string } | null;
 }
 
 import { getTagColor } from '../utils/tagColor';
 
-const { title, lang, tags, date, readTime, slug, series } = Astro.props;
+const { title, lang, tags, date, readTime, slug, series, titles } = Astro.props;
 
 const barColor = tags.length > 0 ? getTagColor(tags[0]) : 'var(--sage)';
 const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
@@ -24,9 +26,16 @@ const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeri
     ))}
   </div>
   <div class="post-card-bar" style={`background: ${barColor}`}></div>
-  <div class="post-card-title" lang={lang}>
-    {title}
-  </div>
+  {titles ? (
+    <div class="post-card-title">
+      <span class="title-en" lang="en">{titles.titleEn}</span>
+      <span class="title-zh" lang="zh">{titles.titleZh}</span>
+    </div>
+  ) : (
+    <div class="post-card-title" lang={lang}>
+      {title}
+    </div>
+  )}
   {series && <div class="post-card-series">{series}</div>}
   <div class="post-card-meta">
     <span>{readTime} min read</span>
@@ -86,7 +95,8 @@ const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeri
     flex: 1;
   }
 
-  .post-card-title:lang(zh) {
+  .post-card-title:lang(zh),
+  .post-card-title .title-zh {
     font-family: var(--font-cn-display);
     font-size: 16px;
     letter-spacing: 0;

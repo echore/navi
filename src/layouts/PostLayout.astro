@@ -4,7 +4,7 @@ import NavBar from '../components/NavBar.astro';
 import Footer from '../components/Footer.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import { canonicalUrl, PERSON_ID } from '../utils/seo';
-import { POST_LANG_PICK_SCRIPT } from '../utils/postLang';
+import { POST_LANG_ARTICLE_SCRIPT } from '../utils/postLang';
 
 interface Props {
   title: string;
@@ -21,7 +21,7 @@ interface Props {
   /** Short summary for search results; taken from the post's own opening text. */
   description?: string;
   /** Posts linked under "Related posts" at the end. */
-  related?: { slug: string; title: string; lang: 'en' | 'zh'; tags: string[]; series?: string }[];
+  related?: { slug: string; title: string; lang: 'en' | 'zh'; tags: string[]; series?: string; titles?: { titleEn: string; titleZh: string } | null }[];
   /** Unlisted posts: reachable by link, kept out of search. */
   noindex?: boolean;
 }
@@ -64,7 +64,7 @@ const blogPosting = {
 
   <main class:list={['post-main', { wide }]}>
     <article class="post-article" id="post-article" lang={showToggle ? 'en' : undefined}>
-      {showToggle && <script is:inline set:html={POST_LANG_PICK_SCRIPT} />}
+      {showToggle && <script is:inline set:html={POST_LANG_ARTICLE_SCRIPT} />}
       <header class:list={['post-header', { 'wide-header': wide }]}>
         <div class="post-tag" style={`color: ${tagColor}`}>{primaryTag}</div>
         <div class="post-bar" style={`background: ${tagColor}`}></div>
@@ -147,6 +147,7 @@ const blogPosting = {
     function apply(lang) {
       root.setAttribute('lang', lang);
       document.documentElement.lang = lang;
+      document.documentElement.setAttribute('data-post-lang', lang);
       group.querySelectorAll('.post-lang-btn').forEach(function (btn) {
         var on = btn.getAttribute('data-lang') === lang;
         btn.classList.toggle('active', on);
