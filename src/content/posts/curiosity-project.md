@@ -43,6 +43,7 @@ source: "好奇心项目.md"
 <li><a href="/posts/sharing-a-beautiful-moment">Sharing a Beautiful Moment</a></li>
 <li><a href="/posts/love-drawing-make-money">If You Love Drawing, How Can You Make Money From It?</a></li>
 <li><a href="/posts/not-chasing-results">Why Good Things Sometimes Come When You Aren't Chasing Them</a></li>
+<li><a href="/posts/lets-play">Let's Play</a></li>
 </ol>
 </div>
 
@@ -77,5 +78,6 @@ source: "好奇心项目.md"
 <li><a href="/posts/sharing-a-beautiful-moment">分享美好时刻</a></li>
 <li><a href="/posts/love-drawing-make-money">如果你喜欢画画，可以如何商业化？</a></li>
 <li><a href="/posts/not-chasing-results">为什么有时候无心插柳，却柳成荫？</a></li>
+<li><a href="/posts/lets-play">Lets 耍起</a></li>
 </ol>
 </div>
