@@ -182,7 +182,7 @@ a {
   font-style: italic;
 }
 
-/* Posts that ship both versions: the article's lang picks one. Default is English.
+/* Posts that ship both versions: the article's lang picks one, set from the visitor's choice or browser language.
    Posts without an article lang follow the page lang, so a single-language page is unchanged. */
 .post-article:lang(zh) .lang-en,
 .post-article:lang(en) .lang-zh,

@@ -4,6 +4,7 @@ import NavBar from '../components/NavBar.astro';
 import Footer from '../components/Footer.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import { canonicalUrl, PERSON_ID } from '../utils/seo';
+import { POST_LANG_PICK_SCRIPT } from '../utils/postLang';
 
 interface Props {
   title: string;
@@ -63,6 +64,7 @@ const blogPosting = {
 
   <main class:list={['post-main', { wide }]}>
     <article class="post-article" id="post-article" lang={showToggle ? 'en' : undefined}>
+      {showToggle && <script is:inline set:html={POST_LANG_PICK_SCRIPT} />}
       <header class:list={['post-header', { 'wide-header': wide }]}>
         <div class="post-tag" style={`color: ${tagColor}`}>{primaryTag}</div>
         <div class="post-bar" style={`background: ${tagColor}`}></div>
@@ -157,10 +159,16 @@ const blogPosting = {
       }
     }
 
+    // The article already holds the language picked before paint; sync the buttons and tab title to it.
+    apply(root.getAttribute('lang') === 'zh' ? 'zh' : 'en');
+
     group.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest ? e.target.closest('.post-lang-btn') : null;
       if (!btn) return;
-      apply(btn.getAttribute('data-lang') || 'en');
+      var lang = btn.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+      apply(lang);
+      // Remembered across posts; must match POST_LANG_STORAGE_KEY in utils/postLang.ts.
+      try { localStorage.setItem('post-lang', lang); } catch (err) {}
     });
   })();
 </script>
