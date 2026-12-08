@@ -71,7 +71,7 @@ title: "<Chinese title>"
 titleEn: "<English title>"
 lang: zh
 tags: ["<one tag>"]
-date: <YYYY-MM-DD>
+date: <YYYY-MM-DDTHH:MM>
 readTime: <minutes>
 slug: <slug>
 draft: false
@@ -87,7 +87,7 @@ sourceHash: "<hash from the scan>"
   - `Building 0→1`: products, business, startups, getting users, growth, marketing, sales.
   - `Thinking`: everything else (curiosity, life choices, how she decides).
 - **series**: add only when the note names itself as part of a series already in some post's `series` field (e.g. "AI Infra 学习笔记 03" → the AI Infra series). Copy that value exactly.
-- **date**: today for `new`; unchanged for `changed`.
+- **date**: the current date and time for `new`, as `YYYY-MM-DDTHH:MM` (e.g. `2026-12-08T15:31`), so posts from the same day keep their order; unchanged for `changed`.
 - **readTime**: Han characters in the Chinese half ÷ 300, rounded up, at least 1.
 - **slug**: short English kebab-case from `titleEn`, not already used.
 - A note written in English: `lang: en`, `title` in English, no `titleEn`, one language, no divs.
