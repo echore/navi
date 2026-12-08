@@ -14,7 +14,7 @@ const { posts } = Astro.props;
     <h2 class="related-heading" id="related-heading">Related posts</h2>
     <ul class="related-list">
       {posts.map((p) => (
-        <li>
+        <li class:list={[!p.titles && `only-${p.lang}`]}>
           <a class="related-link" href={`/posts/${p.slug}`}>
             <span class="related-dot" style={`background: ${getTagColor(p.tags[0] ?? '')}`}></span>
             {p.titles ? (

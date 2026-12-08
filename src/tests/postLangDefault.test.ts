@@ -174,6 +174,31 @@ describe('built pages', () => {
     expect(curiosity).toContain('class="title-zh"');
   });
 
+  /** The opening tag of one post's entry in a list page. */
+  function openTag(html: string, slug: string) {
+    const at = html.indexOf(`href="/posts/${slug}"`);
+    expect(at).toBeGreaterThan(-1);
+    return html.slice(html.lastIndexOf('<', at), html.indexOf('>', at) + 1);
+  }
+
+  it('marks single-language posts so the other language can hide them', () => {
+    for (const path of ['index.html', 'posts/index.html']) {
+      const html = read(path);
+      for (const slug of ['opportunity-infrastructure', 'curiosity-project']) {
+        if (html.includes(`href="/posts/${slug}"`)) expect(openTag(html, slug)).not.toMatch(/only-(en|zh)/);
+      }
+    }
+    const list = read('posts/index.html');
+    expect(openTag(list, 'inner-scorecard')).toContain('only-en');
+    expect(openTag(list, 'study-abroad-agencies-are-not-good-business')).toContain('only-en');
+    expect(openTag(list, 'toolkit')).toContain('only-zh');
+  });
+
+  it('hides them in the other language', () => {
+    const css = readFileSync(join(process.cwd(), 'src/styles/global.css'), 'utf-8');
+    expect(css).toMatch(/html\[data-post-lang='zh'\] \.only-en,\s*html\[data-post-lang='en'\] \.only-zh \{ display: none !important; \}/);
+  });
+
   it('keeps one title for single-language posts', () => {
     const row = entry(read('posts/index.html'), 'inner-scorecard');
     expect(row).not.toContain('title-zh');

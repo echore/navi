@@ -209,3 +209,7 @@ a {
 .title-zh { display: none; }
 html[data-post-lang='zh'] .title-zh { display: inline; }
 html[data-post-lang='zh'] .title-en { display: none; }
+
+/* Posts that exist in only one language are left out of lists shown in the other one. */
+html[data-post-lang='zh'] .only-en,
+html[data-post-lang='en'] .only-zh { display: none !important; }

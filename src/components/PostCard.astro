@@ -19,7 +19,7 @@ const barColor = tags.length > 0 ? getTagColor(tags[0]) : 'var(--sage)';
 const dateStr = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 ---
 
-<a class="post-card" href={`/posts/${slug}`} data-tags={tags.join(',')}>
+<a class:list={['post-card', !titles && `only-${lang}`]} href={`/posts/${slug}`} data-tags={tags.join(',')}>
   <div class="post-card-tags">
     {tags.map(tag => (
       <span class="post-card-tag" style={`color: ${getTagColor(tag)}`}>{tag}</span>
