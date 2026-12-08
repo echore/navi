@@ -136,6 +136,16 @@ a {
 .prose ul, .prose ol { padding-left: 1.5em; margin-bottom: 1.25em; }
 .prose li { margin-bottom: 0.4em; }
 .prose strong { font-weight: 500; color: var(--deep); }
+/* Plain links in a post: an accent underline marks them as clickable; styled links (with a class) keep their own look. */
+.prose a:not([class]) {
+  color: var(--deep);
+  text-decoration: underline;
+  text-decoration-color: var(--terra);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease;
+}
+.prose a:not([class]):hover { color: var(--terra-dk); }
 .prose code {
   font-size: 0.875em;
   background: var(--cream);
