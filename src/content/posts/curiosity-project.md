@@ -14,7 +14,7 @@ source: "好奇心项目.md"
 
 <div class="lang-en">
 <p>Some books I've read and podcasts I've listened to recently made me realize two things:</p>
-<p>1. If we are not willing to take risks that make us uncomfortable, and just stay home every day looking at a screen, how can we expect anything good to happen?</p>
+<p>1. Unless you are willing to take uncomfortable risks, nothing wonderful is ever gonna happen to you.</p>
 <p>2. The future is unpredictable. I can never know the moment something good will happen, but I can actively create the environment and conditions for it to happen.</p>
 <p>Lately, I seem to have been passively waiting for things to happen. Or rather, I have been asking myself what rules of the game I want to live by. Are the world's usual rules what I want? I believe I could play that game well, but is it the one I want to choose?</p>
 <p>Those books made me realize that I need to actively create the experiences I want. Action is what makes good things happen.</p>
@@ -36,6 +36,14 @@ source: "好奇心项目.md"
 <p>It is precisely because there is no one-size-fits-all right answer. Only by actually trying, making mistakes, and iterating on feedback can you slowly find the answer. That is the part I enjoy most.</p>
 <p>Of course, my curiosity is not limited to these two directions. So if one day you suddenly get a coffee chat invitation from me, don't think it's weird hhhh. I don't know where my ideas will go, and I don't want to set any KPIs.</p>
 <p>Always Stay Curious :)</p>
+
+<h2>All Curiosity Project Posts</h2>
+<ol>
+<li>The Curiosity Project: Creating the Conditions for Good Things to Happen (this post)</li>
+<li><a href="/posts/sharing-a-beautiful-moment">Sharing a Beautiful Moment</a></li>
+<li><a href="/posts/love-drawing-make-money">If You Love Drawing, How Can You Make Money From It?</a></li>
+<li><a href="/posts/not-chasing-results">Why Good Things Sometimes Come When You Aren't Chasing Them</a></li>
+</ol>
 </div>
 
 <div class="lang-zh">
@@ -62,4 +70,12 @@ source: "好奇心项目.md"
 <p>就是因为它没有一个放之四海而皆准的正确答案。只有真正去尝试、去试错和迭代反馈，才能慢慢找到答案。这就是我最享受的部分。</p>
 <p>当然，我的好奇心也不局限于这两个方向。所以，如果哪天你突然收到我的 coffee chat 邀请，不用觉得奇怪hhhh。我不知道我的想法会走向什么方向，我也不想设定KPI。</p>
 <p>Always Stay Curious :)</p>
+
+<h2>好奇心计划全部文章</h2>
+<ol>
+<li>好奇心计划｜主动创造美好发生的条件（本篇）</li>
+<li><a href="/posts/sharing-a-beautiful-moment">分享美好时刻</a></li>
+<li><a href="/posts/love-drawing-make-money">如果你喜欢画画，可以如何商业化？</a></li>
+<li><a href="/posts/not-chasing-results">为什么有时候无心插柳，却柳成荫？</a></li>
+</ol>
 </div>
