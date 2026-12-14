@@ -141,8 +141,11 @@ describe('build smoke test', () => {
     const home = readFileSync(join(dist, 'index.html'), 'utf-8');
     const homeLinks = [...home.matchAll(/href="\/posts\/([^"]+)"/g)].map(m => m[1]);
     expect(homeLinks).toHaveLength(9);
-    // Pinned posts first, then the newest. Posts sharing the cut-off date may go either way.
-    const pinned = all.filter((p) => p.pinned).map((p) => p.slug);
+    // Pinned posts first (newest pinned on top), then the newest. Posts sharing the cut-off date may go either way.
+    const pinned = all
+      .filter((p) => p.pinned)
+      .sort((a, b) => b.date - a.date)
+      .map((p) => p.slug);
     expect(homeLinks.slice(0, pinned.length)).toEqual(pinned);
     const rest = all.filter((p) => !p.pinned).sort((a, b) => b.date - a.date);
     const cutoff = rest[9 - pinned.length - 1].date;
