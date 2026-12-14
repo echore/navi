@@ -1,6 +1,6 @@
 ---
-title: "原来她喜欢的是画画"
-titleEn: "Turns Out, She Loves Drawing"
+title: "热爱和喜欢也可以后知后觉"
+titleEn: "You Can Find What You Love Later, Too"
 lang: zh
 tags: ["Thinking"]
 date: 2026-12-14T12:24
