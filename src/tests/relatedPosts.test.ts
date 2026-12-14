@@ -68,8 +68,15 @@ describe('related posts on built pages', () => {
   });
 
   it('links a Building 0→1 post to other Building 0→1 posts', () => {
+    // Which posts show depends on what is published, so check the tag, not names.
+    const tagsOf = (slug: string) =>
+      readFileSync(join(process.cwd(), 'src/content/posts', `${slug}.md`), 'utf-8').match(
+        /^tags:.*$/m
+      )?.[0] ?? '';
     const hrefs = relatedHrefs(page('study-abroad-agencies-are-not-good-business'));
-    expect(hrefs).toContain('what-we-mean-by-ab-testing');
-    expect(hrefs).toContain('reflections-on-my-entrepreneurial-journey-or-side-hustle');
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(hrefs.length).toBeLessThanOrEqual(3);
+    expect(hrefs).not.toContain('study-abroad-agencies-are-not-good-business');
+    for (const h of hrefs) expect(tagsOf(h)).toContain('Building 0→1');
   });
 });
