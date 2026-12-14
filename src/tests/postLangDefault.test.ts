@@ -164,14 +164,15 @@ describe('built pages', () => {
   }
 
   it('carries both titles for bilingual posts on the home page and post list', () => {
+    // /posts lists every post; home shows only nine, so check the pinned overview there.
+    const row = entry(read('posts/index.html'), 'opportunity-infrastructure');
+    expect(row).toMatch(/class="title-en"[^>]*>Opportunity Infrastructure/);
+    expect(row).toMatch(/class="title-zh"[^>]*>机会基础设施/);
     for (const path of ['index.html', 'posts/index.html']) {
-      const row = entry(read(path), 'opportunity-infrastructure');
-      expect(row).toMatch(/class="title-en"[^>]*>Opportunity Infrastructure/);
-      expect(row).toMatch(/class="title-zh"[^>]*>机会基础设施/);
+      const curiosity = entry(read(path), 'curiosity-project');
+      expect(curiosity).toMatch(/class="title-en"[^>]*>The Curiosity Project/);
+      expect(curiosity).toMatch(/class="title-zh"[^>]*>好奇心计划/);
     }
-    const curiosity = entry(read('posts/index.html'), 'curiosity-project');
-    expect(curiosity).toContain('class="title-en"');
-    expect(curiosity).toContain('class="title-zh"');
   });
 
   /** The opening tag of one post's entry in a list page. */
