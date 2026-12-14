@@ -8,6 +8,7 @@ readTime: 4
 slug: curiosity-project
 series: "Curiosity Project"
 seriesIndex: true
+pinned: true
 draft: false
 featured: true
 source: "好奇心项目.md"
